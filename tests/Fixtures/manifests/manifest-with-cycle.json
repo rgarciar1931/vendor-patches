@@ -1,0 +1,16 @@
+{
+  "patches": [
+    {
+      "id": "a",
+      "name": "Patch A",
+      "file": "../patches/sample.patch",
+      "dependencies": ["b"]
+    },
+    {
+      "id": "b",
+      "name": "Patch B",
+      "file": "../patches/sample.patch",
+      "dependencies": ["a"]
+    }
+  ]
+}

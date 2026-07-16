@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "vendor-patches manifest",
+  "type": "object",
+  "required": ["patches"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "patches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$",
+            "description": "Unique, stable identifier used on the CLI and as the dependency-graph key."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short human title."
+          },
+          "description": {
+            "type": "string",
+            "default": "",
+            "description": "Longer free-text explanation of why the patch exists."
+          },
+          "type": {
+            "type": "string",
+            "default": "fix",
+            "description": "Free-form category, e.g. fix, security, performance, compatibility."
+          },
+          "sortOrder": {
+            "type": "integer",
+            "default": 0,
+            "description": "Tiebreaker within the dependency-respecting apply/revert order."
+          },
+          "dependencies": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": [],
+            "description": "Ids of other patches that must be applied before this one."
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Path to the .patch file, relative to the manifest's own directory."
+          },
+          "target": {
+            "type": "string",
+            "default": ".",
+            "description": "Base directory (relative to the project root) used as the cwd for `git apply`."
+          },
+          "strip": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 1,
+            "description": "The -p<N> level passed to `git apply`."
+          }
+        }
+      }
+    }
+  }
+}

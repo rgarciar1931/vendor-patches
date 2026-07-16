@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "id": "a",
+      "name": "Patch A",
+      "file": "../patches/sample.patch",
+      "dependencies": ["nonexistent"]
+    }
+  ]
+}

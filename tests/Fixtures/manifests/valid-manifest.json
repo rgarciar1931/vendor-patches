@@ -1,0 +1,15 @@
+{
+  "patches": [
+    {
+      "id": "sample-fix",
+      "name": "Sample fix",
+      "description": "A trivial single-line change used for tests.",
+      "type": "fix",
+      "sortOrder": 10,
+      "dependencies": [],
+      "file": "../patches/sample.patch",
+      "target": ".",
+      "strip": 1
+    }
+  ]
+}
