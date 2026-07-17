@@ -1,8 +1,7 @@
 # vendor-patches
 
 A framework-agnostic Composer CLI and plugin to apply, revert, and track the status of
-`git apply`-based patches against `vendor/` (or any other) files in a PHP project — think
-`magento/ece-patches`, but not tied to Magento, with dependency ordering and a transactional
+`git apply`-based patches against `vendor/` (or any other) files in a PHP project — including dependency ordering and a transactional
 apply command.
 
 ## Why
