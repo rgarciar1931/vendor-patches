@@ -1,7 +1,2 @@
-* text=auto eol=lf
-
-/tests export-ignore
-/.github export-ignore
-/phpunit.xml.dist export-ignore
-/phpstan.neon.dist export-ignore
-/.php-cs-fixer.dist.php export-ignore
+# Preserve executable bit on the CLI binary and prevent line-ending noise on Windows checkouts.
+bin/vendor-patches -text
